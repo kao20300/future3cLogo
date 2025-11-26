@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Future 3C - LOGO 流程圖</title>
+    <style>
+      :root {
+        --logo-size: 240px;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: "Noto Serif TC", "serif";
+        background: #fdf8f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      header img {
+        width: var(--logo-size);
+        max-width: 80vw;
+        transition: filter 0.3s;
+      }
+      .color-palette {
+        display: flex;
+        gap: 12px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .color-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid #fff;
+        transition: transform 0.2s;
+      }
+      .color-dot:hover {
+        transform: scale(1.2);
+      }
+      /* 流程圖響應式 */
+      .flow-container {
+        width: 100%;
+        max-width: 400px;
+      }
+      svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .node {
+        fill: #fff;
+        stroke: #444;
+        stroke-width: 2;
+        cursor: pointer;
+        rx: 10;
+        ry: 10;
+        transition: filter 0.3s;
+      }
+      .node:hover {
+        fill: #f0f0f0;
+      }
+      .text {
+        font-size: 14px;
+        pointer-events: none;
+      }
+      .arrow {
+        fill: none;
+        stroke: #888;
+        stroke-width: 2;
+        marker-end: url(#arrowhead);
+        transition: filter 0.3s;
+      }
+      .desc-box {
+        fill: #fffbe0;
+        stroke: #aaa;
+        stroke-width: 1;
+        display: none;
+        rx: 10;
+        ry: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img id="logo" src="FUTURE3CLOGO.svg" alt="LOGO" />
+      <div class="color-palette">
+        <div
+          class="color-dot"
+          style="background: #b8860b"
+          data-color="#b8860b"
+        ></div>
+        <div
+          class="color-dot"
+          style="background: #1e90ff"
+          data-color="#1e90ff"
+        ></div>
+        <div
+          class="color-dot"
+          style="background: #32cd32"
+          data-color="#32cd32"
+        ></div>
+        <div
+          class="color-dot"
+          style="background: #ff1493"
+          data-color="#ff1493"
+        ></div>
+        <div
+          class="color-dot"
+          style="background: #ffa500"
+          data-color="#ffa500"
+        ></div>
+        <div
+          class="color-dot"
+          style="background: #8a2be2"
+          data-color="#8a2be2"
+        ></div>
+        <div
+          class="color-dot"
+          style="background: #00ced1"
+          data-color="#00ced1"
+        ></div>
+      </div>
+    </header>
+
+    <div class="flow-container">
+      <svg viewBox="0 0 400 900" preserveAspectRatio="xMidYMin meet">
+        <defs>
+          <marker
+            id="arrowhead"
+            markerWidth="10"
+            markerHeight="7"
+            refX="10"
+            refY="3.5"
+            orient="auto"
+          >
+            <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+          </marker>
+        </defs>
+
+        <!-- 節點 -->
+
+        <rect
+          id="node-api"
+          class="node"
+          x="50"
+          y="50"
+          width="300"
+          height="60"
+        />
+        <text x="200" y="85" text-anchor="middle" class="text">
+          Google Sheet (倉庫)
+        </text>
+
+        <rect
+          id="node-csv"
+          class="node"
+          x="50"
+          y="150"
+          width="300"
+          height="60"
+        />
+        <text x="200" y="185" text-anchor="middle" class="text">
+          CSV 連結 (運輸車)
+        </text>
+
+        <rect
+          id="node-js"
+          class="node"
+          x="50"
+          y="250"
+          width="300"
+          height="60"
+        />
+        <text x="200" y="285" text-anchor="middle" class="text">
+          JavaScript (店員)
+        </text>
+
+        <rect
+          id="node-dom"
+          class="node"
+          x="50"
+          y="350"
+          width="300"
+          height="60"
+        />
+        <text x="200" y="385" text-anchor="middle" class="text">
+          DOM 更新 (擺貨架)
+        </text>
+
+        <rect
+          id="node-filter"
+          class="node"
+          x="50"
+          y="450"
+          width="300"
+          height="60"
+        />
+        <text x="200" y="485" text-anchor="middle" class="text">
+          篩選/互動事件
+        </text>
+
+        <rect
+          id="node-display"
+          class="node"
+          x="50"
+          y="550"
+          width="300"
+          height="60"
+        />
+        <text x="200" y="585" text-anchor="middle" class="text">結果呈現</text>
+
+        <!-- 箭頭 -->
+
+        <line class="arrow" x1="200" y1="110" x2="200" y2="150" />
+        <line class="arrow" x1="200" y1="210" x2="200" y2="250" />
+        <line class="arrow" x1="200" y1="310" x2="200" y2="350" />
+        <line class="arrow" x1="200" y1="410" x2="200" y2="450" />
+        <line class="arrow" x1="200" y1="510" x2="200" y2="550" />
+
+        <!-- 說明框 -->
+
+        <rect
+          id="desc-box"
+          class="desc-box"
+          x="20"
+          y="650"
+          width="360"
+          height="200"
+        />
+        <text id="desc-text" x="30" y="680" font-size="14"></text>
+      </svg>
+    </div>
+
+    <script>
+      // LOGO 色票互動 + 流程圖同步
+      const logo = document.getElementById("logo");
+      const nodes = document.querySelectorAll(".node");
+      const arrows = document.querySelectorAll(".arrow");
+
+      document.querySelectorAll(".color-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const color = dot.dataset.color;
+          // LOGO 變色
+          logo.style.filter = `drop-shadow(0 0 8px ${color})`;
+          // 流程圖節點變色
+          nodes.forEach(
+            (n) => (n.style.filter = `drop-shadow(0 0 6px ${color})`)
+          );
+          arrows.forEach(
+            (a) => (a.style.filter = `drop-shadow(0 0 6px ${color})`)
+          );
+        });
+      });
+
+      // 流程說明
+      const descriptions = {
+        "node-api":
+          "Google Sheet：就像倉庫，存放所有商品資料（名稱、價格、圖片、標籤）。",
+        "node-csv": "CSV 連結：就像運輸車，把倉庫裡的商品資料運到網頁店面。",
+        "node-js":
+          "JavaScript：店員，拿到資料，整理、過濾、格式化價格、加上標籤。",
+        "node-dom": "DOM 更新：店員把商品擺上貨架，讓顧客能看到。",
+        "node-filter":
+          "篩選/互動事件：顧客可以點按鈕看不同價格範圍，JS 重新整理顯示。",
+        "node-display":
+          "結果呈現：最終畫面顯示商品卡片，包括圖片、名稱、價格與標籤。",
+      };
+      const descBox = document.getElementById("desc-box");
+      const descText = document.getElementById("desc-text");
+      nodes.forEach((n) => {
+        n.addEventListener("click", () => {
+          descBox.style.display = "block";
+          descText.textContent = descriptions[n.id];
+        });
+      });
+    </script>
+  </body>
+</html>
